@@ -1,6 +1,6 @@
-# Clouder AI 🔵
+# Clouder AI
 
-Interface inicial da Clouder: visual azul/cartoon, login Google via Firebase, chat, histórico local, ditado por microfone, anexos de texto e painel de código. A API de IA usa a API Responses da OpenAI no servidor.
+Interface inicial da Clouder: visual azul/cartoon, ícones SVG gerados por JavaScript, login Google via Firebase, chat, histórico local, ditado por microfone, anexos de texto e painel de código. A API de IA usa a API Responses da OpenAI no servidor.
 
 ## Publicar na Vercel
 1. Importe este repositório na Vercel.
@@ -28,6 +28,7 @@ window.CLOUDER_FIREBASE_CONFIG = {
 
 ## O que já está implementado
 - Interface responsiva azul, identidade visual própria e botões com estilo cartoon.
+- Ícones desenhados como SVG por JavaScript, sem emojis usados como ícones na interface.
 - Login Google pronto para receber configuração Firebase.
 - Chat com histórico salvo localmente no navegador.
 - Captura de voz por reconhecimento de fala do navegador (Chrome; requer permissão).
