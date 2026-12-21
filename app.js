@@ -1,8 +1,10 @@
+import { renderIcons, icon } from "./icons.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 const firebaseConfig = window.CLOUDER_FIREBASE_CONFIG || { apiKey:"", authDomain:"", projectId:"", appId:"" };
 const $ = id => document.getElementById(id);
+renderIcons();
 const state = { user:null, chats:[], currentId:null, busy:false, recognition:null, code:"", file:null };
 const badWords = ["porra","merda","caralho","buceta","fdp","filho da puta","idiota","burro","retardado","fuck","shit","bitch","asshole"];
 let auth = null;
@@ -17,15 +19,15 @@ function persist(){localStorage.setItem("clouder_chats_"+(state.user?.uid||"gues
 function newChat(){const chat={id:crypto.randomUUID(),title:"Nova conversa",messages:[],insults:0,paused:false};state.chats.unshift(chat);state.currentId=chat.id;persist();renderMessages();$("paused-banner").classList.add("hidden");$("welcome").classList.remove("hidden");$("message-input").disabled=false;$("send-btn").disabled=false;$("message-input").focus();}
 function current(){return state.chats.find(c=>c.id===state.currentId);}
 function openChat(id){state.currentId=id;renderMessages();renderHistory();const c=current();$("paused-banner").classList.toggle("hidden",!c?.paused);$("message-input").disabled=!!c?.paused;$("send-btn").disabled=!!c?.paused;}
-function renderHistory(){ $("history-list").innerHTML="";state.chats.forEach(c=>{const b=document.createElement("button");b.className="history-item"+(c.id===state.currentId?" active":"");b.textContent=(c.paused?"⏸ ":"")+c.title;b.onclick=()=>openChat(c.id);$("history-list").append(b);});}
-function renderMessages(){const c=current();$("messages").innerHTML="";$("welcome").classList.toggle("hidden",!!c?.messages.length);(c?.messages||[]).forEach(m=>{const wrap=document.createElement("div");wrap.className="message "+m.role;const av=document.createElement("div");av.className="msg-avatar";av.textContent=m.role==="user"?"U":"☁";const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=m.content;wrap.append(av,bubble);$("messages").append(wrap);});$("messages").scrollTop=$("messages").scrollHeight;extractCode();}
+function renderHistory(){ $("history-list").innerHTML="";state.chats.forEach(c=>{const b=document.createElement("button");b.className="history-item"+(c.id===state.currentId?" active":"");b.textContent=(c.paused?"Pausada · ":"")+c.title;b.onclick=()=>openChat(c.id);$("history-list").append(b);});}
+function renderMessages(){const c=current();$("messages").innerHTML="";$("welcome").classList.toggle("hidden",!!c?.messages.length);(c?.messages||[]).forEach(m=>{const wrap=document.createElement("div");wrap.className="message "+m.role;const av=document.createElement("div");av.className="msg-avatar";av.append(icon(m.role==="user"?"user":"cloud",18));const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=m.content;wrap.append(av,bubble);$("messages").append(wrap);});$("messages").scrollTop=$("messages").scrollHeight;extractCode();}
 function extractCode(){const last=[...(current()?.messages||[])].reverse().find(m=>m.role==="assistant"&&m.content.includes("```"));if(last){const match=last.content.match(/```[\w+-]*\n([\s\S]*?)```/);if(match){state.code=match[1];$("code-output").textContent=state.code;}}}
 function rude(text){const t=text.toLowerCase();return badWords.some(w=>new RegExp("(^|[^a-zá-ú])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"([^a-zá-ú]|$)","i").test(t));}
-async function send(text){const c=current();if(!text.trim()||!c||c.paused||state.busy)return;if(rude(text)){c.insults++;c.messages.push({role:"assistant",content:c.insults>=3?"Eu não estou confortável com esse tipo de tratamento. Vou pausar esta conversa. Se quiser recomeçar com respeito, crie uma nova conversa.":"Eu quero ajudar, mas não gosto de ser insultada. Vamos conversar com respeito? 💙"});if(c.insults>=3){c.paused=true;$("paused-banner").classList.remove("hidden");$("message-input").disabled=true;$("send-btn").disabled=true;}persist();renderMessages();return;}
+async function send(text){const c=current();if(!text.trim()||!c||c.paused||state.busy)return;if(rude(text)){c.insults++;c.messages.push({role:"assistant",content:c.insults>=3?"Eu não estou confortável com esse tipo de tratamento. Vou pausar esta conversa. Se quiser recomeçar com respeito, crie uma nova conversa.":"Eu quero ajudar, mas não gosto de ser insultada. Vamos conversar com respeito?"});if(c.insults>=3){c.paused=true;$("paused-banner").classList.remove("hidden");$("message-input").disabled=true;$("send-btn").disabled=true;}persist();renderMessages();return;}
 c.messages.push({role:"user",content:text});if(c.messages.filter(m=>m.role==="user").length===1)c.title=text.slice(0,32);persist();renderMessages();$("message-input").value="";state.busy=true;$("send-btn").textContent="…";
 try{const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:c.messages.map(m=>({role:m.role,content:m.content}))})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Falha ao consultar a IA.");c.messages.push({role:"assistant",content:data.reply||"Não consegui gerar uma resposta."});}
 catch(e){c.messages.push({role:"assistant",content:"Ainda não consegui acessar o cérebro da Clouder. "+e.message+" Configure OPENAI_API_KEY no servidor e publique a função /api/chat."});}
-finally{state.busy=false;$("send-btn").textContent="↑";persist();renderMessages();}}
+finally{state.busy=false;$("send-btn").replaceChildren(icon("arrow-up",20));persist();renderMessages();}}
 $("composer").addEventListener("submit",e=>{e.preventDefault();send($("message-input").value);});
 $("message-input").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("composer").requestSubmit();}});
 $("new-chat").onclick=newChat;
