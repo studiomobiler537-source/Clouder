@@ -56,5 +56,5 @@ $("open-settings").onclick=()=>$("settings-dialog").showModal();$("close-setting
 $("theme-select").onchange=e=>{document.documentElement.dataset.theme=e.target.value;localStorage.setItem("clouder_theme",e.target.value);};
 const savedTheme=localStorage.getItem("clouder_theme")||"dark";$("theme-select").value=savedTheme;document.documentElement.dataset.theme=savedTheme;
 $("clear-history").onclick=()=>{if(!confirm("Apagar todas as conversas salvas neste dispositivo?"))return;state.chats=[];startChat();toast("Histórico apagado.");};
-if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(console.warn));
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(console.warn));
 if(!auth)showLogin();
