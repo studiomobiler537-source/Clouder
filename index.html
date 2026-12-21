@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071a38"><meta name="description" content="Clouder AI — sua parceira criativa para conversar e programar.">
+  <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css"><title>Clouder AI</title>
+</head>
+<body>
+  <section id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark">☁</div><p class="eyebrow">UM NOVO JEITO DE CRIAR</p>
+      <h1>Clouder<span> AI</span></h1><p class="muted">Suas ideias ganham espaço para voar.</p>
+      <button id="google-login" class="google-btn"><span class="google-g">G</span> Continuar com Google</button>
+      <p id="login-note" class="tiny">Entre para começar sua conversa.</p>
+      <p class="tiny">Ao continuar, você concorda em usar a Clouder de forma respeitosa.</p>
+    </div>
+  </section>
+  <div id="app" class="app hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="side-brand"><span class="brand-mini">☁</span><b>Clouder</b><button id="close-sidebar" class="icon-btn mobile-only" aria-label="Fechar menu">×</button></div>
+      <button id="new-chat" class="new-chat">＋ Nova conversa</button>
+      <div class="side-label">RECENTES</div><div id="history-list" class="history-list"></div>
+      <div class="side-bottom"><button id="open-settings" class="side-link">⚙ Configurações</button><button id="logout" class="side-link">↪ Sair da conta</button><div class="profile"><div id="avatar" class="avatar">C</div><div><b id="user-name">Usuário</b><small id="user-email"></small></div></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><button id="open-sidebar" class="icon-btn mobile-only" aria-label="Abrir menu">☰</button><div class="model-pill"><span class="status-dot"></span> Clouder AI <span class="tiny">▾</span></div><div class="top-actions"><button id="toggle-code" class="top-btn">⌘ <span>Área de código</span></button></div></header>
+      <section class="workspace">
+        <div class="chat-column">
+          <div id="welcome" class="welcome"><div class="welcome-cloud">☁</div><p class="eyebrow">OLÁ, EU SOU A CLOUDER</p><h2>O que vamos criar hoje?</h2><p class="muted">Converse, tire dúvidas ou transforme uma ideia em código.</p>
+            <div class="suggestions"><button class="suggestion" data-prompt="Me ajude a criar um site moderno.">✦ Criar um site</button><button class="suggestion" data-prompt="Explique este código passo a passo.">⌘ Entender código</button><button class="suggestion" data-prompt="Me dê ideias para um projeto novo.">✧ Explorar ideias</button></div>
+          </div>
+          <div id="messages" class="messages"></div>
+          <div id="paused-banner" class="paused-banner hidden">Esta conversa foi pausada porque o tom ficou desrespeitoso. Crie uma nova conversa para continuar.</div>
+          <form id="composer" class="composer">
+            <textarea id="message-input" rows="1" placeholder="Envie uma mensagem para a Clouder..." aria-label="Mensagem"></textarea>
+            <div class="composer-tools"><div><button type="button" id="attach-btn" class="tool-btn" title="Anexar arquivo">＋</button><input id="file-input" type="file" hidden><button type="button" id="mic-btn" class="tool-btn" title="Ditado por voz">🎙 <span>Microfone</span></button></div><button id="send-btn" class="send-btn" type="submit" aria-label="Enviar mensagem">↑</button></div>
+          </form><p class="disclaimer">A Clouder pode cometer erros. Confira informações importantes.</p>
+        </div>
+        <aside id="code-panel" class="code-panel hidden"><div class="panel-head"><b>⌘ Área de código</b><button id="close-code" class="icon-btn">×</button></div><div class="file-tabs"><span>◇ projeto</span><button id="copy-code">Copiar</button><button id="download-code">Baixar</button></div><pre><code id="code-output">// Seu código aparecerá aqui quando a Clouder gerar um bloco de código.</code></pre><div class="panel-foot">Peça à Clouder para criar ou revisar código.</div></aside>
+      </section>
+    </main>
+  </div>
+  <dialog id="settings-dialog"><div class="dialog-head"><h3>Configurações</h3><button id="close-settings" class="icon-btn">×</button></div><label>Tema<select id="theme-select"><option value="dark">Azul noturno</option><option value="light">Claro</option></select></label><p class="tiny">A Clouder salva o histórico neste dispositivo. A autenticação Google e a IA precisam das configurações descritas no README.</p></dialog>
+  <script type="module" src="/app.js"></script>
+</body></html>
