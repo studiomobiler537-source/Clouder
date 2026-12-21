@@ -13,3 +13,25 @@
 .send-btn{display:grid;place-items:center}
 .send-btn .script-icon svg{width:21px;height:21px}
 .msg-avatar .script-icon svg{width:18px;height:18px}
+
+/* Componentes da nova interface */
+.toast{position:fixed;left:50%;bottom:24px;z-index:20;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#16385e;border:1px solid #4b91d1;color:#eff8ff;padding:12px 18px;border-radius:13px;box-shadow:0 12px 35px #0007;font-size:13px;max-width:min(90vw,520px);transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.script-icon{display:inline-flex;vertical-align:middle}
+:root[data-theme="light"]{color:#172b43;background:#eef5fd;--muted:#61758c;--line:#c9d9e9}
+:root[data-theme="light"] body{background:radial-gradient(ellipse at 55% -20%,#d3e9ff 0,transparent 55%),#eef5fd}
+:root[data-theme="light"] .sidebar,:root[data-theme="light"] .code-panel{background:#f6faff}
+:root[data-theme="light"] .topbar{border-color:#d2e0ef}
+:root[data-theme="light"] .model-pill,:root[data-theme="light"] .top-btn,:root[data-theme="light"] .icon-btn,:root[data-theme="light"] .suggestion,:root[data-theme="light"] .composer{background:#fff;color:#203b58;border-color:#c4d7e9}
+:root[data-theme="light"] .new-chat{background:#dceeff;color:#164c84}
+:root[data-theme="light"] .history-item{color:#405d7a}
+:root[data-theme="light"] .history-item.active,:root[data-theme="light"] .history-item:hover{background:#e1efff;color:#173e67}
+:root[data-theme="light"] .side-link{color:#405d7a}
+:root[data-theme="light"] .bubble{background:#f4f8fd;color:#213b57;border-color:#d2dfed}
+:root[data-theme="light"] .user .bubble{background:#dceeff;border-color:#bad8f6}
+:root[data-theme="light"] .composer textarea{color:#203b58}
+:root[data-theme="light"] .code-panel pre{color:#204d77}
+:root[data-theme="light"] dialog{background:#fff;color:#203b58;border-color:#c4d7e9}
+:root[data-theme="light"] dialog select{background:#f6faff;color:#203b58}
+:root[data-theme="light"] .paused-banner{color:#684515;background:#fff3dc}
