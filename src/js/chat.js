@@ -1,7 +1,7 @@
 const abusiveTerms=["porra","merda","caralho","buceta","fdp","filho da puta","idiota","burro","retardado","fuck","shit","bitch","asshole"];
 export function containsAbuse(value){
- const text=value.toLocaleLowerCase("pt-BR");
- return abusiveTerms.some(term=>new RegExp(`(^|[^\\p{L}])${term.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\$&")}([^\\p{L}]|$)`,"iu").test(text));
+ const normalized=` ${value.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/\\p{Diacritic}/gu,"").replace(/[^\\p{L}\\p{N}]+/gu," ")} `;
+ return abusiveTerms.some(term=>normalized.includes(` ${term.normalize("NFD").replace(/\\p{Diacritic}/gu,"")} `));
 }
 export async function requestReply(messages,signal){
  const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages}),signal});
