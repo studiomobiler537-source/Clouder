@@ -21,7 +21,7 @@
       <div class="side-brand"><span class="brand-mini" data-icon="cloud"></span><b>Clouder</b><button id="close-sidebar" class="icon-btn mobile-only" aria-label="Fechar menu" data-icon="close"></button></div>
       <button id="new-chat" class="new-chat"><span data-icon="plus"></span> Nova conversa</button>
       <div class="side-label">RECENTES</div><div id="history-list" class="history-list"></div>
-      <div class="side-bottom"><button id="open-settings" class="side-link"><span data-icon="settings"></span> Configurações</button><button id="logout" class="side-link"><span data-icon="logout"></span> Sair da conta</button><div class="profile"><div id="avatar" class="avatar">C</div><div><b id="user-name">Usuário</b><small id="user-email"></small></div></div></div>
+      <div class="side-bottom"><button id="open-settings" class="side-link"><span data-icon="settings"></span> Configurações</button><button id="clear-history" class="side-link">Apagar histórico</button><button id="logout" class="side-link"><span data-icon="logout"></span> Sair da conta</button><div class="profile"><div id="avatar" class="avatar">C</div><div><b id="user-name">Usuário</b><small id="user-email"></small></div></div></div>
     </aside>
     <main class="main">
       <header class="topbar"><button id="open-sidebar" class="icon-btn mobile-only" aria-label="Abrir menu" data-icon="menu"></button><div class="model-pill"><span class="status-dot"></span> Clouder AI <span class="tiny">▾</span></div><div class="top-actions"><button id="toggle-code" class="top-btn"><span data-icon="code"></span> <span>Área de código</span></button></div></header>
@@ -42,5 +42,6 @@
     </main>
   </div>
   <dialog id="settings-dialog"><div class="dialog-head"><h3>Configurações</h3><button id="close-settings" class="icon-btn" data-icon="close"></button></div><label>Tema<select id="theme-select"><option value="dark">Azul noturno</option><option value="light">Claro</option></select></label><p class="tiny">A Clouder salva o histórico neste dispositivo. A autenticação Google e a IA precisam das configurações descritas no README.</p></dialog>
-  <script type="module" src="/app.js"></script>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/src/js/main.js"></script>
 </body></html>
